@@ -43,6 +43,16 @@ The resume PDF is stored in `public/resume.pdf` and is available via `/resume.pd
 4. Point the frontend API proxy or direct requests to the deployed API URL.
 5. Set environment variables for SMTP and email delivery.
 
+## CI/CD
+
+GitHub Actions runs `npm ci`, `npm run lint`, and `npm run build` for pull requests and pushes to `main`. Pushes to `main` also deploy the frontend to Vercel when all of these repository Actions secrets are configured:
+
+- `VERCEL_TOKEN`
+- `VERCEL_ORG_ID`
+- `VERCEL_PROJECT_ID`
+
+The Vercel project should use the `portfolio` directory as its project root. If the secrets are not configured, validation still runs and the deployment job reports that deployment was skipped. The Express contact API is not included in this static frontend deployment; host it separately and configure its environment variables as described above.
+
 ## Notes
 
 - The content is based on the verified resume and public GitHub profile available at the time of development.
