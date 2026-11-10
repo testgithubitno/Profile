@@ -78,13 +78,17 @@ function Layout() {
                 onClick={() => setMobileOpen(false)}
                 className={({ isActive }) => (isActive ? 'nav-link active' : 'nav-link')}
               >
-                {item.label}
-                {location.pathname === item.to && (
-                  <motion.span
-                    className="nav-indicator"
-                    layoutId="active-nav-indicator"
-                    transition={{ type: 'spring', stiffness: 420, damping: 34 }}
-                  />
+                {({ isActive }) => (
+                  <>
+                    {item.label}
+                    {isActive && (
+                      <motion.span
+                        className="nav-indicator"
+                        layoutId="active-nav-indicator"
+                        transition={{ type: 'spring', stiffness: 420, damping: 34 }}
+                      />
+                    )}
+                  </>
                 )}
               </NavLink>
             ))}
