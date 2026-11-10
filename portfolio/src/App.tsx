@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState, type FormEvent } from 'react';
 import { BrowserRouter, Link, NavLink, Route, Routes, useLocation, useParams } from 'react-router-dom';
-import { motion } from 'framer-motion';
+import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import profilePhoto from '../../image.png';
 import {
   ArrowRight,
@@ -43,10 +43,10 @@ function Layout() {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [showBackToTop, setShowBackToTop] = useState(false);
   const location = useLocation();
+  const shouldReduceMotion = useReducedMotion();
 
   useEffect(() => {
-    setMobileOpen(false);
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+    window.scrollTo(0, 0);
   }, [location.pathname]);
 
   useEffect(() => {
@@ -65,15 +65,27 @@ function Layout() {
 
       <header className="topbar">
         <div className="container nav-wrap">
-          <Link to="/" className="brand" aria-label="Go to homepage">
+          <Link to="/" className="brand" aria-label="Go to homepage" onClick={() => setMobileOpen(false)}>
             <span className="brand-mark">A</span>
             <span className="brand-copy">Anvesh Bommana</span>
           </Link>
 
           <nav className={`main-nav ${mobileOpen ? 'open' : ''}`} aria-label="Main navigation">
             {navItems.map((item) => (
-              <NavLink key={item.to} to={item.to} className={({ isActive }) => (isActive ? 'nav-link active' : 'nav-link')}>
+              <NavLink
+                key={item.to}
+                to={item.to}
+                onClick={() => setMobileOpen(false)}
+                className={({ isActive }) => (isActive ? 'nav-link active' : 'nav-link')}
+              >
                 {item.label}
+                {location.pathname === item.to && (
+                  <motion.span
+                    className="nav-indicator"
+                    layoutId="active-nav-indicator"
+                    transition={{ type: 'spring', stiffness: 420, damping: 34 }}
+                  />
+                )}
               </NavLink>
             ))}
           </nav>
@@ -90,18 +102,29 @@ function Layout() {
       </header>
 
       <main>
-        <Routes>
-          <Route path="/" element={<HomePage />} />
-          <Route path="/about" element={<AboutPage />} />
-          <Route path="/experience" element={<ExperiencePage />} />
-          <Route path="/skills" element={<SkillsPage />} />
-          <Route path="/projects" element={<ProjectsPage />} />
-          <Route path="/projects/:slug" element={<ProjectDetailPage />} />
-          <Route path="/case-studies" element={<CaseStudiesPage />} />
-          <Route path="/case-studies/:slug" element={<CaseStudyDetailPage />} />
-          <Route path="/contact" element={<ContactPage />} />
-          <Route path="*" element={<NotFoundPage />} />
-        </Routes>
+        <AnimatePresence mode="wait" initial={false}>
+          <motion.div
+            key={location.pathname}
+            className="route-transition"
+            initial={shouldReduceMotion ? false : { opacity: 0, y: 16, filter: 'blur(5px)' }}
+            animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
+            exit={shouldReduceMotion ? undefined : { opacity: 0, y: -10, filter: 'blur(3px)' }}
+            transition={{ duration: shouldReduceMotion ? 0 : 0.32, ease: [0.22, 1, 0.36, 1] }}
+          >
+            <Routes location={location}>
+              <Route path="/" element={<HomePage />} />
+              <Route path="/about" element={<AboutPage />} />
+              <Route path="/experience" element={<ExperiencePage />} />
+              <Route path="/skills" element={<SkillsPage />} />
+              <Route path="/projects" element={<ProjectsPage />} />
+              <Route path="/projects/:slug" element={<ProjectDetailPage />} />
+              <Route path="/case-studies" element={<CaseStudiesPage />} />
+              <Route path="/case-studies/:slug" element={<CaseStudyDetailPage />} />
+              <Route path="/contact" element={<ContactPage />} />
+              <Route path="*" element={<NotFoundPage />} />
+            </Routes>
+          </motion.div>
+        </AnimatePresence>
       </main>
 
       <footer className="site-footer">
@@ -403,7 +426,14 @@ function ExperiencePage() {
         </div>
         <div className="timeline">
           {experience.map((item) => (
-            <article key={item.company} className="glass-card timeline-item">
+            <motion.article
+              key={item.company}
+              className="glass-card timeline-item"
+              initial={{ opacity: 0, y: 22 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.15 }}
+              transition={{ duration: 0.5 }}
+            >
               <div className="timeline-badge" />
               <div className="timeline-content">
                 <div className="card-label-row">
@@ -424,7 +454,7 @@ function ExperiencePage() {
                   ))}
                 </div>
               </div>
-            </article>
+            </motion.article>
           ))}
         </div>
       </div>
@@ -442,14 +472,22 @@ function SkillsPage() {
         </div>
         <div className="skill-grid rich-grid">
           {skillGroups.map((group) => (
-            <div key={group.category} className="skill-card glass-card">
+            <motion.div
+              key={group.category}
+              className="skill-card glass-card"
+              initial={{ opacity: 0, y: 18 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.15 }}
+              whileHover={{ y: -5 }}
+              transition={{ duration: 0.4 }}
+            >
               <h3>{group.category}</h3>
               <div className="tag-list">
                 {group.items.map((item) => (
                   <span key={item}>{item}</span>
                 ))}
               </div>
-            </div>
+            </motion.div>
           ))}
         </div>
       </div>
@@ -482,9 +520,19 @@ function ProjectsPage() {
           ))}
         </div>
 
-        <div className="project-grid large-grid">
+        <motion.div layout className="project-grid large-grid">
+          <AnimatePresence mode="popLayout">
           {visibleProjects.map((project) => (
-            <article key={project.slug} className="project-card glass-card">
+            <motion.article
+              layout
+              key={project.slug}
+              className="project-card glass-card"
+              initial={{ opacity: 0, y: 18, scale: 0.98 }}
+              animate={{ opacity: 1, y: 0, scale: 1 }}
+              exit={{ opacity: 0, y: -10, scale: 0.98 }}
+              whileHover={{ y: -6 }}
+              transition={{ duration: 0.28 }}
+            >
               <div className="card-label-row">
                 <span className="card-label">{project.category}</span>
               </div>
@@ -498,9 +546,10 @@ function ProjectsPage() {
               <Link to={`/projects/${project.slug}`} className="inline-link">
                 View project details <ArrowRight size={17} />
               </Link>
-            </article>
+            </motion.article>
           ))}
-        </div>
+          </AnimatePresence>
+        </motion.div>
       </div>
     </section>
   );

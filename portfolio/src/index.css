@@ -1,8 +1,8 @@
 @import 'tailwindcss';
 
 :root {
-  font-family: Inter, 'Segoe UI', sans-serif;
-  line-height: 1.6;
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  line-height: 1.7;
   font-weight: 400;
   color: #edf3ff;
   background: #050b14;
@@ -16,7 +16,7 @@
   --panel-strong: rgba(10, 16, 28, 0.95);
   --line: rgba(148, 163, 184, 0.2);
   --text: #edf3ff;
-  --muted: #a7b5c8;
+  --muted: #b6c3d6;
   --accent: #7aa8ff;
   --accent-strong: #8b5cf6;
   --success: #9ae6b4;
@@ -146,6 +146,11 @@ button {
   border-bottom: 1px solid var(--line);
 }
 
+.route-transition {
+  min-height: 56vh;
+  transform-origin: top center;
+}
+
 .nav-wrap {
   display: flex;
   align-items: center;
@@ -186,6 +191,8 @@ button {
 
 .nav-link {
   position: relative;
+  display: inline-flex;
+  align-items: center;
   color: var(--muted);
   text-decoration: none;
   transition: color 0.2s ease;
@@ -198,7 +205,10 @@ button {
 }
 
 .nav-link.active::after {
-  content: '';
+  display: none;
+}
+
+.nav-indicator {
   position: absolute;
   left: 0;
   right: 0;
@@ -206,6 +216,7 @@ button {
   height: 2px;
   background: linear-gradient(90deg, var(--accent), var(--accent-strong));
   border-radius: 999px;
+  box-shadow: 0 0 12px rgba(122, 168, 255, 0.6);
 }
 
 .nav-actions {
@@ -327,29 +338,41 @@ p {
 }
 
 h1 {
-  font-size: clamp(2.7rem, 4vw, 5rem);
-  line-height: 1.05;
-  letter-spacing: -0.07em;
-  margin-bottom: 1.25rem;
+  max-width: 20ch;
+  font-size: clamp(2.65rem, 4.1vw, 4.75rem);
+  font-weight: 680;
+  line-height: 1.12;
+  letter-spacing: -0.045em;
+  text-wrap: balance;
+  margin-bottom: 1.4rem;
 }
 
 h2 {
   font-size: clamp(2rem, 3vw, 3rem);
-  line-height: 1.12;
-  letter-spacing: -0.06em;
-  margin-bottom: 1rem;
+  font-weight: 650;
+  line-height: 1.2;
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+  margin-bottom: 1.15rem;
 }
 
 h3 {
   margin-bottom: 0.75rem;
   font-size: 1.2rem;
-  letter-spacing: -0.04em;
+  font-weight: 650;
+  line-height: 1.35;
+  letter-spacing: -0.02em;
+}
+
+p {
+  line-height: 1.75;
 }
 
 .lead {
-  max-width: 62ch;
+  max-width: 58ch;
   color: var(--muted);
-  font-size: 1.08rem;
+  font-size: clamp(1.05rem, 1.2vw, 1.18rem);
+  line-height: 1.8;
 }
 
 .cta-row {
@@ -513,6 +536,10 @@ h3 {
   max-width: 720px;
 }
 
+.section-heading {
+  max-width: 75ch;
+}
+
 .inline-heading {
   display: flex;
   align-items: end;
@@ -610,11 +637,17 @@ h3 {
   margin: 1rem 0 0;
   padding-left: 1.05rem;
   color: var(--muted);
+  line-height: 1.8;
 }
 
 .bullet-list li,
 .feature-list li {
-  margin-bottom: 0.7rem;
+  margin-bottom: 0.85rem;
+  padding-left: 0.25rem;
+}
+
+.bullet-list li::marker {
+  color: var(--accent);
 }
 
 .tag-list {
@@ -702,6 +735,12 @@ h3 {
 
 .page-header h1 {
   max-width: 850px;
+}
+
+.page-header > p,
+.glass-card > p,
+.timeline-content > p {
+  max-width: 70ch;
 }
 
 .center-header {
@@ -859,6 +898,11 @@ h3 {
   border: 1px solid var(--line);
   color: var(--text);
   outline: none;
+}
+
+.contact-form textarea {
+  line-height: 1.65;
+  resize: vertical;
 }
 
 .contact-form input:focus,
@@ -1025,6 +1069,15 @@ h3 {
     font-size: 0.9rem;
   }
 
+  h1 {
+    font-size: clamp(2.35rem, 11vw, 3.35rem);
+    line-height: 1.13;
+  }
+
+  .page-section {
+    padding-top: 4.5rem;
+  }
+
   .button,
   .button-ghost {
     width: 100%;
@@ -1032,6 +1085,17 @@ h3 {
 
   .cta-row {
     flex-direction: column;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
   }
 }
 
