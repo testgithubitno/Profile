@@ -1,0 +1,50 @@
+# Bommana Anvesh Portfolio
+
+This project is a premium AI/ML developer portfolio for Bommana Anvesh, built with React, TypeScript, Vite, Tailwind CSS, Framer Motion, and a lightweight Express contact API.
+
+## Quick start
+
+1. Install dependencies:
+   npm install
+2. Copy `.env.example` to `.env` and configure SMTP values if you want email delivery enabled.
+3. Run the app locally:
+   npm run dev
+4. Open the project in a browser at http://localhost:5173.
+
+## Project structure
+
+- `src/data/portfolio.ts` — portfolio content including experience, skills, projects, and case studies.
+- `src/App.tsx` — app layout and route definitions.
+- `src/index.css` — premium dark theme styling and responsive design.
+- `server.js` — contact form submission API.
+- `public/` — static assets, favicon, resume PDF, robots, and sitemap files.
+
+## Environment variables
+
+Create a `.env` file from `.env.example`:
+
+- `PORT`: API port for the contact form backend (default: 3001)
+- `EMAIL_TO`: recipient address for portfolio inquiries
+- `EMAIL_FROM`: sender address used in outbound emails
+- `SMTP_HOST`, `SMTP_PORT`, `SMTP_SECURE`, `SMTP_USER`, `SMTP_PASS`: optional email provider configuration
+
+If SMTP is not configured, the contact API still accepts submissions and logs them locally so the form remains functional without external credentials.
+
+## Resume download
+
+The resume PDF is stored in `public/resume.pdf` and is available via `/resume.pdf`.
+
+## Production deployment
+
+1. Build the frontend:
+   npm run build
+2. Deploy the static site to Vercel.
+3. Host the contact API on a Node-capable service such as Render, Railway, or a Vercel serverless wrapper.
+4. Point the frontend API proxy or direct requests to the deployed API URL.
+5. Set environment variables for SMTP and email delivery.
+
+## Notes
+
+- The content is based on the verified resume and public GitHub profile available at the time of development.
+- LinkedIn access was not available through authenticated browsing, so the portfolio uses the confirmed professional details from the resume and public repositories.
+
