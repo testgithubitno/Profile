@@ -45,13 +45,13 @@ The resume PDF is stored in `public/resume.pdf` and is available via `/resume.pd
 
 ## CI/CD
 
-GitHub Actions runs `npm ci`, `npm run lint`, and `npm run build` for pull requests and pushes to `main`. Pushes to `main` also deploy the frontend to Vercel when all of these repository Actions secrets are configured:
+GitHub Actions runs `npm ci`, `npm run lint`, and `npm run build` for pull requests and pushes to `main`. A push to `main` then deploys the frontend to Vercel. Configure these repository Actions secrets first; the deployment job fails with a clear error if any are missing rather than silently reporting a successful skipped deployment:
 
 - `VERCEL_TOKEN`
 - `VERCEL_ORG_ID`
 - `VERCEL_PROJECT_ID`
 
-The Vercel project should use the `portfolio` directory as its project root. If the secrets are not configured, validation still runs and the deployment job reports that deployment was skipped. The Express contact API is not included in this static frontend deployment; host it separately and configure its environment variables as described above.
+Create the token in Vercel account settings. Find the organization and project IDs in the Vercel project's settings or in `.vercel/project.json` after linking the project locally. Add all three values in GitHub under **Settings → Secrets and variables → Actions**. The Vercel project should use the `portfolio` directory as its project root. The Express contact API is not included in this static frontend deployment; host it separately and configure its environment variables as described above.
 
 ## Notes
 
