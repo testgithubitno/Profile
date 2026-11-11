@@ -1,6 +1,6 @@
-import { useEffect, useMemo, useState, type FormEvent } from 'react';
+import { useEffect, useMemo, useState, type FormEvent, type ReactNode } from 'react';
 import { BrowserRouter, Link, NavLink, Route, Routes, useLocation, useParams } from 'react-router-dom';
-import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
+import { AnimatePresence, motion, useReducedMotion, useScroll, useSpring, useTransform } from 'framer-motion';
 import profilePhoto from '../../image.png';
 import {
   ArrowRight,
@@ -39,11 +39,34 @@ const fadeInUp = {
   visible: { opacity: 1, y: 0 },
 };
 
+function Reveal({ children, className, delay = 0 }: { children: ReactNode; className?: string; delay?: number }) {
+  const shouldReduceMotion = useReducedMotion();
+
+  return (
+    <motion.div
+      className={className}
+      initial={shouldReduceMotion ? false : { opacity: 0, y: 22 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, amount: 0.12 }}
+      transition={{ duration: shouldReduceMotion ? 0 : 0.56, delay, ease: [0.22, 1, 0.36, 1] }}
+    >
+      {children}
+    </motion.div>
+  );
+}
+
 function Layout() {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [showBackToTop, setShowBackToTop] = useState(false);
   const location = useLocation();
   const shouldReduceMotion = useReducedMotion();
+  const { scrollY, scrollYProgress } = useScroll();
+  const smoothProgress = useSpring(scrollYProgress, { stiffness: 100, damping: 30, restDelta: 0.001 });
+  const backgroundParallax = useSpring(useTransform(scrollY, [0, 3200], [0, -260]), {
+    stiffness: 42,
+    damping: 24,
+    restDelta: 0.5,
+  });
 
   useEffect(() => {
     window.scrollTo(0, 0);
@@ -58,10 +81,39 @@ function Layout() {
   return (
     <div className="app-shell">
       <div className="ambient-layer" aria-hidden="true">
-        <span className="ambient-orb orb-1" />
-        <span className="ambient-orb orb-2" />
-        <span className="ambient-orb orb-3" />
+        <motion.div className="ambient-parallax" style={{ y: shouldReduceMotion ? 0 : backgroundParallax }}>
+          <svg className="neural-network" viewBox="0 0 1440 1200" preserveAspectRatio="none" aria-hidden="true">
+            <g className="network-lines">
+              <path d="M80 170 250 260 430 190 610 300 790 210 990 310 1190 180 1380 260" />
+              <path d="M80 170 120 470 310 560 430 190M250 260 310 560 520 470 610 300 760 540 990 310" />
+              <path d="M790 210 760 540 950 620 990 310 1180 520 1190 180 1380 260 1360 600" />
+              <path d="M120 470 90 790 280 900 310 560 520 820 520 470 760 540 760 880 950 620 980 890 1180 520 1190 820 1360 600" />
+              <path d="M90 790 250 1080 520 820 700 1100 760 880 980 890 1180 820 1320 1080" />
+            </g>
+            <g className="network-flow">
+              <path d="M80 170 250 260 430 190 610 300 790 210 990 310 1190 180 1380 260" />
+              <path d="M120 470 310 560 520 470 760 540 950 620 1180 520 1360 600" />
+            </g>
+            <g className="network-nodes">
+              <circle cx="80" cy="170" r="4" /><circle cx="250" cy="260" r="3" /><circle cx="430" cy="190" r="5" />
+              <circle cx="610" cy="300" r="3" /><circle cx="790" cy="210" r="4" /><circle cx="990" cy="310" r="5" />
+              <circle cx="1190" cy="180" r="3" /><circle cx="1380" cy="260" r="4" /><circle cx="120" cy="470" r="4" />
+              <circle cx="310" cy="560" r="5" /><circle cx="520" cy="470" r="3" /><circle cx="760" cy="540" r="5" />
+              <circle cx="950" cy="620" r="3" /><circle cx="1180" cy="520" r="4" /><circle cx="1360" cy="600" r="5" />
+              <circle cx="90" cy="790" r="3" /><circle cx="280" cy="900" r="4" /><circle cx="520" cy="820" r="5" />
+              <circle cx="760" cy="880" r="3" /><circle cx="980" cy="890" r="4" /><circle cx="1190" cy="820" r="5" />
+              <circle cx="250" cy="1080" r="3" /><circle cx="700" cy="1100" r="4" /><circle cx="1320" cy="1080" r="3" />
+            </g>
+          </svg>
+          <span className="ambient-orb orb-1" />
+          <span className="ambient-orb orb-2" />
+          <span className="ambient-orb orb-3" />
+          <span className="ambient-ring ring-1" />
+          <span className="ambient-ring ring-2" />
+        </motion.div>
       </div>
+
+      <motion.div className="scroll-progress" style={{ scaleX: smoothProgress }} aria-hidden="true" />
 
       <header className="topbar">
         <div className="container nav-wrap">
@@ -234,10 +286,10 @@ function HomePage() {
 
       <section className="section">
         <div className="container">
-          <div className="section-heading">
+          <motion.div className="section-heading" initial={{ opacity: 0, y: 22 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.4 }} transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}>
             <span className="eyebrow">Core capabilities</span>
             <h2>From AI models to production-ready software.</h2>
-          </div>
+          </motion.div>
           <div className="feature-grid">
             {strengths.map((item, index) => (
               <motion.div
@@ -259,10 +311,10 @@ function HomePage() {
 
       <section className="section alt-section">
         <div className="container">
-          <div className="section-heading narrow">
+          <motion.div className="section-heading narrow" initial={{ opacity: 0, y: 22 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.4 }} transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}>
             <span className="eyebrow">Experience snapshot</span>
             <h2>Engineering AI workflows with practical impact.</h2>
-          </div>
+          </motion.div>
           <div className="experience-preview">
             {experience.map((item, index) => (
               <motion.article
@@ -296,10 +348,10 @@ function HomePage() {
 
       <section className="section">
         <div className="container">
-          <div className="section-heading">
+          <motion.div className="section-heading" initial={{ opacity: 0, y: 22 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.4 }} transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}>
             <span className="eyebrow">Skills</span>
             <h2>Technical depth across AI, vision, and software engineering.</h2>
-          </div>
+          </motion.div>
           <div className="skill-grid">
             {skillGroups.map((group, index) => (
               <motion.div
@@ -325,7 +377,7 @@ function HomePage() {
 
       <section className="section alt-section">
         <div className="container">
-          <div className="section-heading inline-heading">
+          <motion.div className="section-heading inline-heading" initial={{ opacity: 0, y: 22 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.4 }} transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}>
             <div>
               <span className="eyebrow">Featured projects</span>
               <h2>Applied AI and computer vision work.</h2>
@@ -333,7 +385,7 @@ function HomePage() {
             <Link className="inline-link" to="/projects">
               View all projects <ChevronRight size={17} />
             </Link>
-          </div>
+          </motion.div>
           <div className="project-grid">
             {projects.slice(0, 3).map((project, index) => (
               <motion.article
@@ -371,39 +423,39 @@ function AboutPage() {
   return (
     <section className="page-section section">
       <div className="container narrow-container">
-        <div className="page-header">
+        <Reveal className="page-header">
           <span className="eyebrow">About</span>
           <h1>AI engineer with practical experience across model development, software integration, and deployment.</h1>
-        </div>
+        </Reveal>
         <div className="content-grid about-grid">
-          <div className="glass-card">
+          <Reveal className="glass-card">
             <p>
               I build AI-powered solutions that connect machine learning, computer vision, and software engineering into usable products. My work spans model development, RAG workflows, document processing, backend APIs, and deployment on cloud infrastructure.
             </p>
             <p>
               At Matwhiz Ingenuity Private Limited, I have worked on AI application development, PDF extraction workflows, local RAG systems, industrial image analysis, and production-oriented computer vision pipelines. I also contribute to the full software lifecycle, from experimentation and evaluation to integration and deployment.
             </p>
-          </div>
-          <div className="glass-card">
+          </Reveal>
+          <Reveal className="glass-card" delay={0.08}>
             <h3>Selected strengths</h3>
             <ul className="feature-list">
               {strengths.map((item) => (
                 <li key={item}><CheckCircle2 size={16} /> {item}</li>
               ))}
             </ul>
-          </div>
+          </Reveal>
         </div>
 
         <div className="content-grid about-grid top-gap-large">
-          <div className="glass-card">
+          <Reveal className="glass-card">
             <h3>Education</h3>
             <ul className="feature-list">
               {education.map((item) => (
                 <li key={item.degree}><CheckCircle2 size={16} /> {item.degree} — {item.institution} ({item.note})</li>
               ))}
             </ul>
-          </div>
-          <div className="glass-card">
+          </Reveal>
+          <Reveal className="glass-card" delay={0.08}>
             <h3>Certifications & activities</h3>
             <ul className="feature-list">
               {certifications.map((item) => (
@@ -413,7 +465,7 @@ function AboutPage() {
                 <li key={item}><CheckCircle2 size={16} /> {item}</li>
               ))}
             </ul>
-          </div>
+          </Reveal>
         </div>
       </div>
     </section>
@@ -424,10 +476,10 @@ function ExperiencePage() {
   return (
     <section className="page-section section">
       <div className="container narrow-container">
-        <div className="page-header">
+        <Reveal className="page-header">
           <span className="eyebrow">Experience</span>
           <h1>Professional experience in applied AI and engineering.</h1>
-        </div>
+        </Reveal>
         <div className="timeline">
           {experience.map((item) => (
             <motion.article
@@ -470,10 +522,10 @@ function SkillsPage() {
   return (
     <section className="page-section section">
       <div className="container wide-container">
-        <div className="page-header center-header">
+        <Reveal className="page-header center-header">
           <span className="eyebrow">Skills</span>
           <h1>Building across the complete AI engineering lifecycle.</h1>
-        </div>
+        </Reveal>
         <div className="skill-grid rich-grid">
           {skillGroups.map((group) => (
             <motion.div
@@ -511,10 +563,10 @@ function ProjectsPage() {
   return (
     <section className="page-section section">
       <div className="container wide-container">
-        <div className="page-header center-header">
+        <Reveal className="page-header center-header">
           <span className="eyebrow">Projects</span>
           <h1>Selected work across AI, CV, back-end engineering, and deployment.</h1>
-        </div>
+        </Reveal>
 
         <div className="filter-row">
           {filters.map((filter) => (
@@ -624,13 +676,21 @@ function CaseStudiesPage() {
   return (
     <section className="page-section section">
       <div className="container wide-container">
-        <div className="page-header center-header">
+        <Reveal className="page-header center-header">
           <span className="eyebrow">Case studies</span>
           <h1>How I approach engineering problems from concept to deployment.</h1>
-        </div>
+        </Reveal>
         <div className="case-grid">
-          {caseStudies.map((study) => (
-            <article key={study.slug} className="case-card glass-card">
+          {caseStudies.map((study, index) => (
+            <motion.article
+              key={study.slug}
+              className="case-card glass-card"
+              initial={{ opacity: 0, y: 22 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.15 }}
+              transition={{ duration: 0.52, delay: index * 0.08, ease: [0.22, 1, 0.36, 1] }}
+              whileHover={{ y: -6 }}
+            >
               <h3>{study.title}</h3>
               <p className="muted">{study.overview}</p>
               <div className="case-gaps">
@@ -646,7 +706,7 @@ function CaseStudiesPage() {
               <Link to={`/case-studies/${study.slug}`} className="inline-link">
                 Read case study <ChevronRight size={17} />
               </Link>
-            </article>
+            </motion.article>
           ))}
         </div>
       </div>
@@ -756,7 +816,7 @@ function ContactPage() {
   return (
     <section className="page-section section">
       <div className="container contact-layout">
-        <div className="page-header contact-copy">
+        <Reveal className="page-header contact-copy">
           <span className="eyebrow">Contact</span>
           <h1>Let’s build intelligent systems, practical AI products, and production-ready applications.</h1>
           <div className="contact-list">
@@ -765,9 +825,17 @@ function ContactPage() {
             <a href={profile.github} target="_blank" rel="noreferrer"><GitBranch size={16} /> GitHub</a>
             <span><MapPin size={16} /> {profile.location}</span>
           </div>
-        </div>
+        </Reveal>
 
-        <form className="contact-form glass-card" onSubmit={handleSubmit} noValidate>
+        <motion.form
+          className="contact-form glass-card"
+          onSubmit={handleSubmit}
+          noValidate
+          initial={{ opacity: 0, y: 22 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.12 }}
+          transition={{ duration: 0.56, delay: 0.08, ease: [0.22, 1, 0.36, 1] }}
+        >
           <label>
             <span>Name</span>
             <input type="text" value={form.name} onChange={(e) => updateField('name', e.target.value)} placeholder="Your name" />
@@ -794,7 +862,7 @@ function ContactPage() {
           </button>
 
           {submitMessage && <p className="submit-message">{submitMessage}</p>}
-        </form>
+        </motion.form>
       </div>
     </section>
   );
