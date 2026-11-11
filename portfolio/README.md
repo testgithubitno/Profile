@@ -50,7 +50,7 @@ GitHub Actions runs `npm ci`, `npm run lint`, and `npm run build` for pull reque
 - `VERCEL_TOKEN`
 - `VERCEL_ORG_ID`
 - `VERCEL_PROJECT_ID`
-
+f
 Create the token in Vercel account settings. Find the organization and project IDs in the Vercel project's settings or in `.vercel/project.json` after linking the project locally. Add all three values in GitHub under **Settings → Secrets and variables → Actions**. The Vercel project should use the `portfolio` directory as its project root. The Express contact API is not included in this static frontend deployment; host it separately and configure its environment variables as described above.
 
 ## Notes
@@ -58,3 +58,5 @@ Create the token in Vercel account settings. Find the organization and project I
 - The content is based on the verified resume and public GitHub profile available at the time of development.
 - LinkedIn access was not available through authenticated browsing, so the portfolio uses the confirmed professional details from the resume and public repositories.
 
+cfeaddgffg
+fdgfdsg
