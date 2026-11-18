@@ -1,6 +1,5 @@
 import { useEffect, useMemo, useState, type FormEvent, type ReactNode } from 'react';
 import { BrowserRouter, Link, NavLink, Route, Routes, useLocation, useParams } from 'react-router-dom';
-import { AnimatePresence, motion, useReducedMotion, useScroll, useSpring, useTransform } from 'framer-motion';
 import profilePhoto from '../../image.png';
 import {
   ArrowRight,
@@ -26,7 +25,6 @@ import {
   certifications,
   education,
   experience,
-  impactStats,
   navItems,
   profile,
   projects,
@@ -34,39 +32,14 @@ import {
   strengths,
 } from './data/portfolio';
 
-const fadeInUp = {
-  hidden: { opacity: 0, y: 24 },
-  visible: { opacity: 1, y: 0 },
-};
-
-function Reveal({ children, className, delay = 0 }: { children: ReactNode; className?: string; delay?: number }) {
-  const shouldReduceMotion = useReducedMotion();
-
-  return (
-    <motion.div
-      className={className}
-      initial={shouldReduceMotion ? false : { opacity: 0, y: 22 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, amount: 0.12 }}
-      transition={{ duration: shouldReduceMotion ? 0 : 0.56, delay, ease: [0.22, 1, 0.36, 1] }}
-    >
-      {children}
-    </motion.div>
-  );
+function EditorialBlock({ children, className }: { children: ReactNode; className?: string }) {
+  return <div className={className}>{children}</div>;
 }
 
 function Layout() {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [showBackToTop, setShowBackToTop] = useState(false);
   const location = useLocation();
-  const shouldReduceMotion = useReducedMotion();
-  const { scrollY, scrollYProgress } = useScroll();
-  const smoothProgress = useSpring(scrollYProgress, { stiffness: 100, damping: 30, restDelta: 0.001 });
-  const backgroundParallax = useSpring(useTransform(scrollY, [0, 3200], [0, -260]), {
-    stiffness: 42,
-    damping: 24,
-    restDelta: 0.5,
-  });
 
   useEffect(() => {
     window.scrollTo(0, 0);
@@ -80,46 +53,11 @@ function Layout() {
 
   return (
     <div className="app-shell">
-      <div className="ambient-layer" aria-hidden="true">
-        <motion.div className="ambient-parallax" style={{ y: shouldReduceMotion ? 0 : backgroundParallax }}>
-          <svg className="neural-network" viewBox="0 0 1440 1200" preserveAspectRatio="none" aria-hidden="true">
-            <g className="network-lines">
-              <path d="M80 170 250 260 430 190 610 300 790 210 990 310 1190 180 1380 260" />
-              <path d="M80 170 120 470 310 560 430 190M250 260 310 560 520 470 610 300 760 540 990 310" />
-              <path d="M790 210 760 540 950 620 990 310 1180 520 1190 180 1380 260 1360 600" />
-              <path d="M120 470 90 790 280 900 310 560 520 820 520 470 760 540 760 880 950 620 980 890 1180 520 1190 820 1360 600" />
-              <path d="M90 790 250 1080 520 820 700 1100 760 880 980 890 1180 820 1320 1080" />
-            </g>
-            <g className="network-flow">
-              <path d="M80 170 250 260 430 190 610 300 790 210 990 310 1190 180 1380 260" />
-              <path d="M120 470 310 560 520 470 760 540 950 620 1180 520 1360 600" />
-            </g>
-            <g className="network-nodes">
-              <circle cx="80" cy="170" r="4" /><circle cx="250" cy="260" r="3" /><circle cx="430" cy="190" r="5" />
-              <circle cx="610" cy="300" r="3" /><circle cx="790" cy="210" r="4" /><circle cx="990" cy="310" r="5" />
-              <circle cx="1190" cy="180" r="3" /><circle cx="1380" cy="260" r="4" /><circle cx="120" cy="470" r="4" />
-              <circle cx="310" cy="560" r="5" /><circle cx="520" cy="470" r="3" /><circle cx="760" cy="540" r="5" />
-              <circle cx="950" cy="620" r="3" /><circle cx="1180" cy="520" r="4" /><circle cx="1360" cy="600" r="5" />
-              <circle cx="90" cy="790" r="3" /><circle cx="280" cy="900" r="4" /><circle cx="520" cy="820" r="5" />
-              <circle cx="760" cy="880" r="3" /><circle cx="980" cy="890" r="4" /><circle cx="1190" cy="820" r="5" />
-              <circle cx="250" cy="1080" r="3" /><circle cx="700" cy="1100" r="4" /><circle cx="1320" cy="1080" r="3" />
-            </g>
-          </svg>
-          <span className="ambient-orb orb-1" />
-          <span className="ambient-orb orb-2" />
-          <span className="ambient-orb orb-3" />
-          <span className="ambient-ring ring-1" />
-          <span className="ambient-ring ring-2" />
-        </motion.div>
-      </div>
-
-      <motion.div className="scroll-progress" style={{ scaleX: smoothProgress }} aria-hidden="true" />
-
       <header className="topbar">
         <div className="container nav-wrap">
           <Link to="/" className="brand" aria-label="Go to homepage" onClick={() => setMobileOpen(false)}>
-            <span className="brand-mark">A</span>
-            <span className="brand-copy">Anvesh Bommana</span>
+            <span className="brand-mark">AB</span>
+            <span className="brand-copy">Bommana Anvesh <small>AI / ML Developer</small></span>
           </Link>
 
           <nav className={`main-nav ${mobileOpen ? 'open' : ''}`} aria-label="Main navigation">
@@ -134,11 +72,7 @@ function Layout() {
                   <>
                     {item.label}
                     {isActive && (
-                      <motion.span
-                        className="nav-indicator"
-                        layoutId="active-nav-indicator"
-                        transition={{ type: 'spring', stiffness: 420, damping: 34 }}
-                      />
+                      <span className="nav-indicator" />
                     )}
                   </>
                 )}
@@ -158,15 +92,6 @@ function Layout() {
       </header>
 
       <main>
-        <AnimatePresence mode="wait" initial={false}>
-          <motion.div
-            key={location.pathname}
-            className="route-transition"
-            initial={shouldReduceMotion ? false : { opacity: 0, y: 16, filter: 'blur(5px)' }}
-            animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
-            exit={shouldReduceMotion ? undefined : { opacity: 0, y: -10, filter: 'blur(3px)' }}
-            transition={{ duration: shouldReduceMotion ? 0 : 0.32, ease: [0.22, 1, 0.36, 1] }}
-          >
             <Routes location={location}>
               <Route path="/" element={<HomePage />} />
               <Route path="/about" element={<AboutPage />} />
@@ -179,18 +104,13 @@ function Layout() {
               <Route path="/contact" element={<ContactPage />} />
               <Route path="*" element={<NotFoundPage />} />
             </Routes>
-          </motion.div>
-        </AnimatePresence>
       </main>
 
       <footer className="site-footer">
         <div className="container footer-grid">
           <div>
-            <div className="brand brand-footer">
-              <span className="brand-mark">A</span>
-              <span className="brand-copy">Anvesh Bommana</span>
-            </div>
-            <p className="muted small">AI/ML Developer building intelligent systems, computer vision workflows, and scalable software applications.</p>
+            <div className="brand brand-footer"><span className="brand-mark">AB</span><span className="brand-copy">Bommana Anvesh</span></div>
+            <p className="muted small">AI/ML Developer working on document processing, retrieval, and computer vision.</p>
           </div>
           <div className="footer-links">
             <a href={profile.linkedin} target="_blank" rel="noreferrer">LinkedIn</a>
@@ -209,208 +129,83 @@ function Layout() {
   );
 }
 
+function ProjectIndex({ projects: projectItems }: { projects: typeof projects }) {
+  return (
+    <div className="project-index">
+      {projectItems.map((project, index) => (
+        <Link className="project-row" key={project.slug} to={`/projects/${project.slug}`}>
+          <span className="project-number">{String(index + 1).padStart(2, '0')}</span>
+          <div className="project-row-main">
+            <p className="project-kicker">{project.category.split(' | ')[0]}</p>
+            <h3>{project.title}</h3>
+            <p className="project-summary">{project.problem}</p>
+          </div>
+          <p className="project-stack">{project.technologies.slice(0, 4).join(' · ')}</p>
+          <span className="project-arrow" aria-hidden="true">↗</span>
+        </Link>
+      ))}
+    </div>
+  );
+}
+
 function HomePage() {
   return (
     <>
       <section className="hero-section section">
         <div className="container hero-grid">
-          <motion.div initial="hidden" animate="visible" variants={fadeInUp} transition={{ duration: 0.6 }} className="hero-copy">
-            <motion.div className="status-pill" initial={{ opacity: 0, x: -12 }} animate={{ opacity: 1, x: 0 }} transition={{ duration: 0.5 }}>
-              <span className="status-dot" /> Available for AI and product engineering work
-            </motion.div>
-
-            <span className="eyebrow">AI/ML Developer • Computer Vision Engineer • Full-Stack AI Engineer</span>
+          <div className="hero-copy">
+            <p className="eyebrow">Portfolio / 2026</p>
             <h1>{profile.headline}</h1>
-            <p className="lead">
-              {profile.intro}
-            </p>
-
+            <p className="lead">{profile.intro}</p>
             <div className="cta-row">
-              <a className="button" href="/resume.pdf" download="Anvesh_Bommana_Resume.pdf">
-                Download Resume <Download size={16} />
-              </a>
-              <Link className="button button-ghost" to="/projects">
-                Explore Projects <ArrowRight size={16} />
-              </Link>
+              <Link className="text-action" to="/projects">Selected work <ArrowRight size={16} /></Link>
+              <a className="text-action" href="/resume.pdf" download="Anvesh_Bommana_Resume.pdf">Résumé <Download size={15} /></a>
             </div>
-
-            <div className="hero-stats">
-              {impactStats.map((stat) => (
-                <div key={stat.label} className="hero-stat-card">
-                  <strong>{stat.value}</strong>
-                  <span>{stat.label}</span>
-                </div>
-              ))}
+          </div>
+          <aside className="hero-aside" aria-label="Profile details">
+            <img className="profile-photo" src={profilePhoto} alt={`Portrait of ${profile.name}`} />
+            <div className="profile-caption">
+              <p className="meta-label">Currently</p>
+              <p><strong>{profile.role}</strong><br />MatWhiz Ingenuity</p>
+              <p className="muted">{profile.location}</p>
             </div>
-
-            <div className="hero-meta">
-              <div>
-                <span className="meta-label">Location</span>
-                <strong>{profile.location}</strong>
-              </div>
-              <div>
-                <span className="meta-label">Email</span>
-                <a href={`mailto:${profile.email}`}>{profile.email}</a>
-              </div>
-              <div>
-                <span className="meta-label">Links</span>
-                <div className="social-links">
-                  <a href={profile.linkedin} target="_blank" rel="noreferrer" aria-label="LinkedIn">
-                    <Globe size={16} />
-                  </a>
-                  <a href={profile.github} target="_blank" rel="noreferrer" aria-label="GitHub">
-                    <GitBranch size={16} />
-                  </a>
-                  <a href={`mailto:${profile.email}`} aria-label="Email">
-                    <Mail size={16} />
-                  </a>
-                </div>
-              </div>
-            </div>
-          </motion.div>
-
-          <motion.div initial="hidden" animate="visible" variants={fadeInUp} transition={{ duration: 0.7, delay: 0.15 }} className="hero-visual">
-            <motion.div className="profile-card" whileHover={{ y: -10, scale: 1.01 }} transition={{ type: 'spring', stiffness: 180, damping: 16 }}>
-              <div className="profile-orb">
-                <img className="profile-photo" src={profilePhoto} alt={`Portrait of ${profile.name}`} />
-              </div>
-              <div className="profile-card-body">
-                <p className="mini-label">Professional Focus</p>
-                <h3>{profile.name}</h3>
-                <p>{profile.role}</p>
-              </div>
-            </motion.div>
-          </motion.div>
+          </aside>
         </div>
       </section>
 
-      <section className="section">
-        <div className="container">
-          <motion.div className="section-heading" initial={{ opacity: 0, y: 22 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.4 }} transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}>
-            <span className="eyebrow">Core capabilities</span>
-            <h2>From AI models to production-ready software.</h2>
-          </motion.div>
-          <div className="feature-grid">
+      <section className="section index-section">
+        <div className="container editorial-split">
+          <div className="section-label"><span>01</span><h2>Practice</h2></div>
+          <div className="practice-list">
             {strengths.map((item, index) => (
-              <motion.div
-                key={item}
-                className="feature-card"
-                initial={{ opacity: 0, y: 24 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, amount: 0.25 }}
-                transition={{ duration: 0.45, delay: index * 0.08 }}
-                whileHover={{ y: -6 }}
-              >
-                <CheckCircle2 size={18} />
-                <span>{item}</span>
-              </motion.div>
+              <div className="practice-row" key={item}><span>{String(index + 1).padStart(2, '0')}</span><p>{item}</p></div>
             ))}
           </div>
         </div>
       </section>
 
-      <section className="section alt-section">
+      <section className="section work-section">
         <div className="container">
-          <motion.div className="section-heading narrow" initial={{ opacity: 0, y: 22 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.4 }} transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}>
-            <span className="eyebrow">Experience snapshot</span>
-            <h2>Engineering AI workflows with practical impact.</h2>
-          </motion.div>
-          <div className="experience-preview">
-            {experience.map((item, index) => (
-              <motion.article
-                className="glass-card"
-                key={item.company}
-                initial={{ opacity: 0, y: 24 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, amount: 0.2 }}
-                transition={{ duration: 0.45, delay: index * 0.08 }}
-                whileHover={{ y: -8 }}
-              >
-                <div className="card-label-row">
-                  <span className="card-label">Current</span>
-                  <span>{item.period}</span>
-                </div>
+          <div className="work-heading">
+            <div><p className="eyebrow">02 / Selected work</p><h2>Projects in practice</h2></div>
+            <Link className="text-action" to="/projects">All projects <ArrowRight size={16} /></Link>
+          </div>
+          <ProjectIndex projects={projects.slice(0, 5)} />
+        </div>
+      </section>
+
+      <section className="section experience-band">
+        <div className="container editorial-split">
+          <div className="section-label"><span>03</span><h2>Experience</h2></div>
+          <div className="experience-lineup">
+            {experience.map((item) => (
+              <article key={item.company}>
+                <p className="eyebrow">{item.period}</p>
                 <h3>{item.role}</h3>
-                <p className="company-line">
-                  <Building2 size={15} /> {item.company}
-                </p>
-                <p className="muted">{item.location}</p>
-                <ul className="bullet-list">
-                  {item.contributions.slice(0, 3).map((point) => (
-                    <li key={point}>{point}</li>
-                  ))}
-                </ul>
-              </motion.article>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      <section className="section">
-        <div className="container">
-          <motion.div className="section-heading" initial={{ opacity: 0, y: 22 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.4 }} transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}>
-            <span className="eyebrow">Skills</span>
-            <h2>Technical depth across AI, vision, and software engineering.</h2>
-          </motion.div>
-          <div className="skill-grid">
-            {skillGroups.map((group, index) => (
-              <motion.div
-                key={group.category}
-                className="skill-card glass-card"
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, amount: 0.2 }}
-                transition={{ duration: 0.4, delay: index * 0.05 }}
-                whileHover={{ y: -6 }}
-              >
-                <h3>{group.category}</h3>
-                <div className="tag-list">
-                  {group.items.map((item) => (
-                    <span key={item}>{item}</span>
-                  ))}
-                </div>
-              </motion.div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      <section className="section alt-section">
-        <div className="container">
-          <motion.div className="section-heading inline-heading" initial={{ opacity: 0, y: 22 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.4 }} transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}>
-            <div>
-              <span className="eyebrow">Featured projects</span>
-              <h2>Applied AI and computer vision work.</h2>
-            </div>
-            <Link className="inline-link" to="/projects">
-              View all projects <ChevronRight size={17} />
-            </Link>
-          </motion.div>
-          <div className="project-grid">
-            {projects.slice(0, 3).map((project, index) => (
-              <motion.article
-                key={project.slug}
-                className="project-card glass-card"
-                initial={{ opacity: 0, y: 26 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, amount: 0.2 }}
-                transition={{ duration: 0.45, delay: index * 0.08 }}
-                whileHover={{ y: -8, scale: 1.01 }}
-              >
-                <div className="card-label-row">
-                  <span className="card-label">{project.category}</span>
-                </div>
-                <h3>{project.title}</h3>
-                <p className="muted">{project.problem}</p>
-                <div className="tag-list compact">
-                  {project.technologies.slice(0, 4).map((item) => (
-                    <span key={item}>{item}</span>
-                  ))}
-                </div>
-                <Link className="inline-link" to={`/projects/${project.slug}`}>
-                  Read case study <ChevronRight size={17} />
-                </Link>
-              </motion.article>
+                <p>{item.company} <span className="muted">/ {item.location}</span></p>
+                <p className="muted">{item.summary}</p>
+                <Link className="text-action" to="/experience">Full experience <ArrowRight size={15} /></Link>
+              </article>
             ))}
           </div>
         </div>
@@ -423,39 +218,39 @@ function AboutPage() {
   return (
     <section className="page-section section">
       <div className="container narrow-container">
-        <Reveal className="page-header">
+        <EditorialBlock className="page-header">
           <span className="eyebrow">About</span>
-          <h1>AI engineer with practical experience across model development, software integration, and deployment.</h1>
-        </Reveal>
+          <h1>I build document-processing and computer-vision workflows, from prototypes through application integration.</h1>
+        </EditorialBlock>
         <div className="content-grid about-grid">
-          <Reveal className="glass-card">
+          <EditorialBlock className="editorial-panel">
             <p>
-              I build AI-powered solutions that connect machine learning, computer vision, and software engineering into usable products. My work spans model development, RAG workflows, document processing, backend APIs, and deployment on cloud infrastructure.
+              At Matwhiz Ingenuity, I work on technical PDF extraction, local retrieval-augmented generation, and industrial image analysis. Recent tools include PyMuPDF, Tesseract, SentenceTransformers, FAISS, Flan-T5, and OpenCV.
             </p>
             <p>
-              At Matwhiz Ingenuity Private Limited, I have worked on AI application development, PDF extraction workflows, local RAG systems, industrial image analysis, and production-oriented computer vision pipelines. I also contribute to the full software lifecycle, from experimentation and evaluation to integration and deployment.
+              I also connect these workflows to Python APIs and applications, and test them against practical input conditions such as complex document layouts, reflections, noise, and lighting changes.
             </p>
-          </Reveal>
-          <Reveal className="glass-card" delay={0.08}>
+          </EditorialBlock>
+          <EditorialBlock className="editorial-panel">
             <h3>Selected strengths</h3>
             <ul className="feature-list">
               {strengths.map((item) => (
                 <li key={item}><CheckCircle2 size={16} /> {item}</li>
               ))}
             </ul>
-          </Reveal>
+          </EditorialBlock>
         </div>
 
         <div className="content-grid about-grid top-gap-large">
-          <Reveal className="glass-card">
+          <EditorialBlock className="editorial-panel">
             <h3>Education</h3>
             <ul className="feature-list">
               {education.map((item) => (
                 <li key={item.degree}><CheckCircle2 size={16} /> {item.degree} — {item.institution} ({item.note})</li>
               ))}
             </ul>
-          </Reveal>
-          <Reveal className="glass-card" delay={0.08}>
+          </EditorialBlock>
+          <EditorialBlock className="editorial-panel">
             <h3>Certifications & activities</h3>
             <ul className="feature-list">
               {certifications.map((item) => (
@@ -465,7 +260,7 @@ function AboutPage() {
                 <li key={item}><CheckCircle2 size={16} /> {item}</li>
               ))}
             </ul>
-          </Reveal>
+          </EditorialBlock>
         </div>
       </div>
     </section>
@@ -476,29 +271,18 @@ function ExperiencePage() {
   return (
     <section className="page-section section">
       <div className="container narrow-container">
-        <Reveal className="page-header">
+        <EditorialBlock className="page-header">
           <span className="eyebrow">Experience</span>
-          <h1>Professional experience in applied AI and engineering.</h1>
-        </Reveal>
+          <h1>AI and computer-vision work at Matwhiz Ingenuity.</h1>
+        </EditorialBlock>
         <div className="timeline">
           {experience.map((item) => (
-            <motion.article
-              key={item.company}
-              className="glass-card timeline-item"
-              initial={{ opacity: 0, y: 22 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.15 }}
-              transition={{ duration: 0.5 }}
-            >
-              <div className="timeline-badge" />
+            <article key={item.company} className="timeline-item">
+              <span className="timeline-period">{item.period}</span>
               <div className="timeline-content">
-                <div className="card-label-row">
-                  <span className="card-label">{item.period}</span>
-                  <span>{item.location}</span>
-                </div>
-                <h3>{item.role}</h3>
+                <h2>{item.role}</h2>
                 <p className="company-line"><Building2 size={15} /> {item.company}</p>
-                <p className="muted">{item.summary}</p>
+                <p className="muted">{item.location} · {item.summary}</p>
                 <ul className="bullet-list">
                   {item.contributions.map((point) => (
                     <li key={point}>{point}</li>
@@ -510,7 +294,7 @@ function ExperiencePage() {
                   ))}
                 </div>
               </div>
-            </motion.article>
+            </article>
           ))}
         </div>
       </div>
@@ -522,28 +306,17 @@ function SkillsPage() {
   return (
     <section className="page-section section">
       <div className="container wide-container">
-        <Reveal className="page-header center-header">
+        <EditorialBlock className="page-header">
           <span className="eyebrow">Skills</span>
-          <h1>Building across the complete AI engineering lifecycle.</h1>
-        </Reveal>
-        <div className="skill-grid rich-grid">
-          {skillGroups.map((group) => (
-            <motion.div
-              key={group.category}
-              className="skill-card glass-card"
-              initial={{ opacity: 0, y: 18 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.15 }}
-              whileHover={{ y: -5 }}
-              transition={{ duration: 0.4 }}
-            >
-              <h3>{group.category}</h3>
-              <div className="tag-list">
-                {group.items.map((item) => (
-                  <span key={item}>{item}</span>
-                ))}
-              </div>
-            </motion.div>
+          <h1>Languages, frameworks, and methods I use.</h1>
+        </EditorialBlock>
+        <div className="skills-index">
+          {skillGroups.map((group, index) => (
+            <div className="skills-row" key={group.category}>
+              <span className="skills-number">{String(index + 1).padStart(2, '0')}</span>
+              <h2>{group.category}</h2>
+              <p>{group.items.join(' · ')}</p>
+            </div>
           ))}
         </div>
       </div>
@@ -563,49 +336,20 @@ function ProjectsPage() {
   return (
     <section className="page-section section">
       <div className="container wide-container">
-        <Reveal className="page-header center-header">
+        <EditorialBlock className="page-header">
           <span className="eyebrow">Projects</span>
-          <h1>Selected work across AI, CV, back-end engineering, and deployment.</h1>
-        </Reveal>
+          <h1>Examples of my work with documents, images, and machine learning.</h1>
+        </EditorialBlock>
 
-        <div className="filter-row">
+        <div className="filter-row" role="group" aria-label="Filter projects by area">
           {filters.map((filter) => (
-            <button key={filter} type="button" className={filter === activeFilter ? 'filter-pill active' : 'filter-pill'} onClick={() => setActiveFilter(filter)}>
+            <button key={filter} type="button" aria-pressed={filter === activeFilter} className={filter === activeFilter ? 'filter-link active' : 'filter-link'} onClick={() => setActiveFilter(filter)}>
               {filter}
             </button>
           ))}
         </div>
 
-        <motion.div layout className="project-grid large-grid">
-          <AnimatePresence mode="popLayout">
-          {visibleProjects.map((project) => (
-            <motion.article
-              layout
-              key={project.slug}
-              className="project-card glass-card"
-              initial={{ opacity: 0, y: 18, scale: 0.98 }}
-              animate={{ opacity: 1, y: 0, scale: 1 }}
-              exit={{ opacity: 0, y: -10, scale: 0.98 }}
-              whileHover={{ y: -6 }}
-              transition={{ duration: 0.28 }}
-            >
-              <div className="card-label-row">
-                <span className="card-label">{project.category}</span>
-              </div>
-              <h3>{project.title}</h3>
-              <p className="muted">{project.problem}</p>
-              <div className="tag-list compact">
-                {project.technologies.slice(0, 4).map((tech) => (
-                  <span key={tech}>{tech}</span>
-                ))}
-              </div>
-              <Link to={`/projects/${project.slug}`} className="inline-link">
-                View project details <ArrowRight size={17} />
-              </Link>
-            </motion.article>
-          ))}
-          </AnimatePresence>
-        </motion.div>
+        <ProjectIndex projects={visibleProjects} />
       </div>
     </section>
   );
@@ -631,8 +375,15 @@ function ProjectDetailPage() {
           <h1>{project.title}</h1>
         </div>
 
-        <div className="content-grid project-layout">
-          <div className="glass-card">
+        {project.visual && (
+          <figure className="project-visual">
+            <img src={project.visual.src} alt={project.visual.alt} width={project.visual.width} height={project.visual.height} loading="eager" decoding="async" fetchPriority="low" />
+            <figcaption>{project.visual.caption} · <a href={project.visual.sourceUrl} target="_blank" rel="noreferrer">View source repository</a></figcaption>
+          </figure>
+        )}
+
+        <div className="project-detail-grid">
+          <div className="detail-prose">
             <h3>Problem</h3>
             <p>{project.problem}</p>
             <h3>Overview</h3>
@@ -641,32 +392,26 @@ function ProjectDetailPage() {
             <p>{project.contribution}</p>
           </div>
 
-          <div className="glass-card">
+          <aside className="project-spec">
             <h3>Key features</h3>
             <ul className="feature-list">
               {project.keyFeatures.map((feature) => (
                 <li key={feature}><CheckCircle2 size={16} /> {feature}</li>
               ))}
             </ul>
-            <div className="tag-list compact top-gap">
-              {project.technologies.map((tech) => (
-                <span key={tech}>{tech}</span>
-              ))}
-            </div>
-          </div>
+            <h3 className="spec-heading">Tools</h3>
+            <p>{project.technologies.join(' · ')}</p>
+          </aside>
         </div>
 
-        <div className="glass-card architecture-card">
+        <section className="architecture-card">
           <h3>Technical workflow</h3>
-          <div className="flow-diagram">
+          <ol className="flow-diagram">
             {project.workflow.map((step, index) => (
-              <div key={step} className="flow-step">
-                <span>{step}</span>
-                {index < project.workflow.length - 1 && <ChevronRight size={16} />}
-              </div>
+              <li key={step}><span>{String(index + 1).padStart(2, '0')}</span>{step}</li>
             ))}
-          </div>
-        </div>
+          </ol>
+        </section>
       </div>
     </section>
   );
@@ -676,37 +421,19 @@ function CaseStudiesPage() {
   return (
     <section className="page-section section">
       <div className="container wide-container">
-        <Reveal className="page-header center-header">
+        <EditorialBlock className="page-header">
           <span className="eyebrow">Case studies</span>
           <h1>How I approach engineering problems from concept to deployment.</h1>
-        </Reveal>
-        <div className="case-grid">
+        </EditorialBlock>
+        <div className="case-index">
           {caseStudies.map((study, index) => (
-            <motion.article
-              key={study.slug}
-              className="case-card glass-card"
-              initial={{ opacity: 0, y: 22 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.15 }}
-              transition={{ duration: 0.52, delay: index * 0.08, ease: [0.22, 1, 0.36, 1] }}
-              whileHover={{ y: -6 }}
-            >
-              <h3>{study.title}</h3>
-              <p className="muted">{study.overview}</p>
-              <div className="case-gaps">
-                <div>
-                  <span>Challenge</span>
-                  <p>{study.challenge}</p>
-                </div>
-                <div>
-                  <span>Solution</span>
-                  <p>{study.solution}</p>
-                </div>
-              </div>
+            <article key={study.slug} className="case-row">
+              <span className="project-number">{String(index + 1).padStart(2, '0')}</span>
+              <div><h2>{study.title}</h2><p>{study.overview}</p></div>
               <Link to={`/case-studies/${study.slug}`} className="inline-link">
-                Read case study <ChevronRight size={17} />
+                Read <ArrowRight size={16} />
               </Link>
-            </motion.article>
+            </article>
           ))}
         </div>
       </div>
@@ -729,18 +456,18 @@ function CaseStudyDetailPage() {
           <ChevronRight size={17} className="rotate" /> Back to case studies
         </Link>
         <div className="project-header">
-          <span className="eyebrow">Case study</span>
+          <p className="eyebrow">Case study / {study.slug}</p>
           <h1>{study.title}</h1>
         </div>
 
-        <div className="content-grid project-layout">
-          <div className="glass-card">
+        <div className="project-detail-grid">
+          <div className="detail-prose">
             <h3>Background</h3>
             <p>{study.overview}</p>
             <h3>Challenge</h3>
             <p>{study.challenge}</p>
           </div>
-          <div className="glass-card">
+          <div className="detail-prose">
             <h3>Solution</h3>
             <p>{study.solution}</p>
             <h3>Outcome</h3>
@@ -748,7 +475,7 @@ function CaseStudyDetailPage() {
           </div>
         </div>
 
-        <div className="glass-card architecture-card">
+        <section className="architecture-card">
           <h3>Engineering approach</h3>
           <div className="layer-stack">
             <div><BrainCircuit size={18} /> AI / ML Engineering</div>
@@ -756,7 +483,7 @@ function CaseStudyDetailPage() {
             <div><Code2 size={18} /> Software Engineering</div>
             <div><Cloud size={18} /> Cloud & Deployment</div>
           </div>
-        </div>
+        </section>
       </div>
     </section>
   );
@@ -816,25 +543,21 @@ function ContactPage() {
   return (
     <section className="page-section section">
       <div className="container contact-layout">
-        <Reveal className="page-header contact-copy">
+        <EditorialBlock className="page-header contact-copy">
           <span className="eyebrow">Contact</span>
-          <h1>Let’s build intelligent systems, practical AI products, and production-ready applications.</h1>
+          <h1>Have a project or question? Get in touch.</h1>
           <div className="contact-list">
             <a href={`mailto:${profile.email}`}><Mail size={16} /> {profile.email}</a>
             <a href={profile.linkedin} target="_blank" rel="noreferrer"><Globe size={16} /> LinkedIn</a>
             <a href={profile.github} target="_blank" rel="noreferrer"><GitBranch size={16} /> GitHub</a>
             <span><MapPin size={16} /> {profile.location}</span>
           </div>
-        </Reveal>
+        </EditorialBlock>
 
-        <motion.form
-          className="contact-form glass-card"
+        <form
+          className="contact-form"
           onSubmit={handleSubmit}
           noValidate
-          initial={{ opacity: 0, y: 22 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.12 }}
-          transition={{ duration: 0.56, delay: 0.08, ease: [0.22, 1, 0.36, 1] }}
         >
           <label>
             <span>Name</span>
@@ -862,7 +585,7 @@ function ContactPage() {
           </button>
 
           {submitMessage && <p className="submit-message">{submitMessage}</p>}
-        </motion.form>
+        </form>
       </div>
     </section>
   );

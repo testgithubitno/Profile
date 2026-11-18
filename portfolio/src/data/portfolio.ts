@@ -21,6 +21,14 @@ export type ProjectItem = {
   overview: string;
   contribution: string;
   technologies: string[];
+  visual?: {
+    src: string;
+    alt: string;
+    caption: string;
+    sourceUrl: string;
+    width: number;
+    height: number;
+  };
   keyFeatures: string[];
   workflow: string[];
 };
@@ -36,10 +44,10 @@ export type CaseStudy = {
 
 export const profile = {
   name: 'Bommana Anvesh',
-  role: 'AI/ML Developer | Computer Vision Engineer | Full-Stack AI Developer',
-  headline: 'Building Intelligent AI Solutions, Computer Vision Systems & Scalable Software Applications.',
+  role: 'AI/ML Developer',
+  headline: 'Applied AI and computer vision for engineering work.',
   intro:
-    'I am an AI/ML developer focused on building practical intelligent systems that combine machine learning, computer vision, generative AI, backend engineering, and cloud deployment. I enjoy turning complex technical problems into robust applications that work in real-world environments.',
+    'I work across document extraction, local RAG, and industrial image analysis. My day-to-day tools include Python, OpenCV, PyMuPDF, SentenceTransformers, and FAISS.',
   email: 'anveshbommana1234@gmail.com',
   phone: '+91 9381755869',
   location: 'Hyderabad, India',
@@ -58,29 +66,22 @@ export const navItems = [
 ];
 
 export const strengths = [
-  'Machine learning & model integration',
-  'Computer vision and industrial image analysis',
-  'RAG and LLM-powered workflows',
-  'Python backend and REST API development',
-  'React frontend and product integration',
-  'AWS and application deployment',
-];
-
-export const impactStats = [
-  { value: 'AI', label: 'Systems built' },
-  { value: 'CV', label: 'Vision workflows' },
-  { value: 'AWS', label: 'Cloud deployments' },
-  { value: 'RAG', label: 'Retrieval pipelines' },
+  'PDF extraction with OCR and layout-aware parsing',
+  'Local retrieval using embeddings and FAISS',
+  'Image segmentation and contour analysis',
+  'Canny edge detection and RANSAC measurement',
+  'Python APIs and application integration',
+  'Linux and AWS deployment workflows',
 ];
 
 export const experience: ExperienceItem[] = [
   {
-    company: 'Matwhiz Ingenuity Private Limited',
+    company: 'MatWhiz Ingenuity Private Limited',
     role: 'AI & ML Developer',
     period: 'January 2025 – Present',
     location: 'Hyderabad, India',
     summary:
-      'Built AI-powered document processing, retrieval systems, and computer vision pipelines with a strong focus on practical industrial applications and deployment-ready software workflows.',
+      'Develops document-processing, retrieval, and computer-vision workflows for technical documents and industrial image analysis.',
     contributions: [
       'Developed a PDF data-extraction agent using PyMuPDF, Tesseract OCR, and BeautifulSoup to preserve superscripts, subscripts, Greek symbols, and structured formatting into semantic HTML.',
       'Designed a local Retrieval-Augmented Generation (RAG) workflow using SentenceTransformers for embeddings, FAISS for vector indexing, and Flan-T5-base for CPU-based inference.',
@@ -88,8 +89,8 @@ export const experience: ExperienceItem[] = [
       'Built computer vision pipelines with OpenCV for industrial image processing, including object segmentation, edge detection, and dimension measurement.',
       'Implemented YOLO-based segmentation and compared it with Active Contour (Snake) segmentation approaches for industrial image analysis.',
       'Applied adaptive Canny edge detection and RANSAC-based circle fitting for precise inner diameter measurement in millimetre-scale images.',
-      'Improved segmentation robustness under reflection, noise, and lighting variation to support production-oriented deployment.',
-      'Used Hugging Face Transformers, FAISS, and SentenceTransformers to create cost-efficient, self-hosted AI systems.',
+      'Tested segmentation under reflections, noise, and lighting variation.',
+      'Used Hugging Face Transformers, FAISS, and SentenceTransformers in self-hosted workflows.',
     ],
     technologies: ['Python', 'PyMuPDF', 'Tesseract', 'OpenCV', 'YOLO', 'RAG', 'FAISS', 'SentenceTransformers', 'Flan-T5', 'Google Colab'],
   },
@@ -135,11 +136,11 @@ export const projects: ProjectItem[] = [
     slug: 'rag-document-processing',
     title: 'RAG-Based Intelligent Document Processing',
     category: 'Generative AI | RAG | NLP | Backend Development',
-    problem: 'Document-heavy workflows often require accurate retrieval and contextual reasoning over large, unstructured text sources.',
+    problem: 'Technical PDFs can lose equations, symbols, and structure when converted to plain text.',
     overview:
-      'This project focuses on building a retrieval-grounded AI workflow for document processing, semantic search, and contextual responses over extracted information.',
+      'A document workflow combining PDF parsing, OCR, semantic HTML, embeddings, vector search, and a local language model.',
     contribution:
-      'I contributed to document preprocessing, text extraction, embedding generation, retrieval pipelines, LLM integration, and backend/API development to support grounded answers from large document sets.',
+      'Worked on extraction and preprocessing, embedding generation, FAISS retrieval, local model integration, and API wiring.',
     technologies: ['Python', 'PyMuPDF', 'Tesseract OCR', 'SentenceTransformers', 'FAISS', 'Flan-T5', 'FastAPI', 'Semantic Search'],
     keyFeatures: ['Document upload and text extraction', 'Chunking and embedding generation', 'Semantic retrieval with vector search', 'LLM-grounded answer generation', 'Context-aware response workflow'],
     workflow: ['Document Upload', 'Text Extraction', 'Preprocessing & Chunking', 'Embedding Generation', 'Vector Database', 'Semantic Retrieval', 'LLM Integration', 'Contextual Response'],
@@ -148,12 +149,20 @@ export const projects: ProjectItem[] = [
     slug: 'segment-anything-sam',
     title: 'Computer Vision Using Segment Anything Model (SAM)',
     category: 'Computer Vision | Deep Learning | Image Segmentation',
-    problem: 'Industrial and visual inspection tasks require robust region localization and segmentation under noisy or variable image conditions.',
+    problem: 'Objects in industrial images can be difficult to isolate when lighting, reflections, and noise vary.',
     overview:
-      'This project explores prompt-based and model-driven segmentation workflows using SAM-inspired pipelines to isolate objects and regions of interest from complex images.',
+      'An image-segmentation workflow comparing model-based masks with classical image-processing and contour methods.',
     contribution:
-      'I worked on image preprocessing, model inference, prompt-driven segmentation, contour processing, annotation workflows, and backend integration for segmentation-based visual analysis.',
+      'Worked on preprocessing, segmentation, contour analysis, annotations, and integration with the surrounding application.',
     technologies: ['OpenCV', 'Python', 'Image Processing', 'SAM', 'YOLO', 'Deep Learning', 'Computer Vision', 'GPU-based inference'],
+    visual: {
+      src: 'https://github.com/test-account-aimatwhiz/sam2Testing/blob/main/test.jpeg?raw=true',
+      alt: 'Industrial scrap in a collection truck, provided as a test image in the SAM2 project repository',
+      caption: 'Test input image · SAM2 project repository',
+      sourceUrl: 'https://github.com/test-account-aimatwhiz/sam2Testing',
+      width: 868,
+      height: 1156,
+    },
     keyFeatures: ['Image preprocessing', 'Prompt-based segmentation', 'Mask generation and refinement', 'Contour analysis', 'Industrial annotation support'],
     workflow: ['Input Image', 'Image Preprocessing', 'Model Inference', 'Prompting / Localization', 'Segmentation Masks', 'Post-processing', 'Annotated Output'],
   },
@@ -161,12 +170,20 @@ export const projects: ProjectItem[] = [
     slug: 'industrial-scrap-detection',
     title: 'Industrial Scrap Detection and Classification',
     category: 'Industrial AI | Computer Vision | Deep Learning',
-    problem: 'Industrial scrap inspection requires identifying material classes and identifying contamination or anomalies in images for better classification and quality control workflows.',
+    problem: 'Scrap inspection depends on identifying material types and visible contamination consistently.',
     overview:
-      'This work focuses on building computer vision workflows for scrap inspection, material classification, and contamination analysis using image-based AI pipelines.',
+      'A computer-vision workflow for preparing, annotating, and evaluating industrial scrap images.',
     contribution:
-      'I contributed to image processing, dataset preparation, annotation workflows, model evaluation, and integration of classification and segmentation pipelines for industrial inspection use cases.',
+      'Contributed image processing, dataset preparation, annotation, model evaluation, and classification/segmentation integration.',
     technologies: ['Python', 'OpenCV', 'Image Classification', 'Object Detection', 'Segmentation', 'YOLO', 'Deep Learning', 'Industrial AI'],
+    visual: {
+      src: 'https://github.com/test-account-aimatwhiz/ScrapLabel/blob/main/scrap11.jpeg?raw=true',
+      alt: 'Close view of mixed metal scrap used as an input image in the ScrapLabel repository',
+      caption: 'Example image input · ScrapLabel repository',
+      sourceUrl: 'https://github.com/test-account-aimatwhiz/ScrapLabel',
+      width: 2560,
+      height: 1707,
+    },
     keyFeatures: ['Industrial image analysis', 'Scrap material classification', 'Contamination identification', 'AI inference pipeline', 'Backend integration'],
     workflow: ['Image Input', 'Image Processing', 'AI Model', 'Classification / Segmentation', 'Contamination Analysis', 'Results', 'Dashboard'],
   },
@@ -174,24 +191,35 @@ export const projects: ProjectItem[] = [
     slug: 'tool-steel-property-prediction',
     title: 'Tool Steel Property Prediction Application',
     category: 'Machine Learning | Predictive Analytics | Industrial Applications',
-    problem: 'Material engineering decisions benefit from robust prediction of material properties from structured industrial datasets.',
+    problem: 'Estimating tool-steel properties requires validated input data and a consistent prediction workflow.',
     overview:
-      'This project demonstrates a data-driven predictive workflow for material property estimation using cleaned feature sets and machine learning models.',
+      'A Python prediction interface built around cleaned material data and machine-learning models.',
     contribution:
-      'I worked on data validation, feature engineering, machine learning model training, evaluation, and application development through a Python-based prediction interface.',
+      'Worked on data validation, feature engineering, model evaluation, and the Streamlit interface.',
     technologies: ['Python', 'Machine Learning', 'Streamlit', 'Data Cleaning', 'Feature Engineering', 'Prediction Workflow', 'Data Validation'],
     keyFeatures: ['Structured material data analysis', 'Prediction history and validation', 'Python application workflow', 'Streamlit-driven interface', 'Industrial decision support'],
     workflow: ['Material Data', 'Data Validation', 'Feature Processing', 'ML Model', 'Property Prediction', 'Results Dashboard'],
   },
   {
+    slug: 'hse-permit-to-work-ocr',
+    title: 'HSE Permit-to-Work OCR Application',
+    category: 'OCR | Document Processing | HSE',
+    problem: 'Permit-to-work information needs to be read from HSE documents.',
+    overview: 'An OCR application for HSE Permit-to-Work documents.',
+    contribution: 'Developed an OCR application focused on HSE Permit-to-Work documents.',
+    technologies: ['OCR', 'Document Processing'],
+    keyFeatures: ['OCR for Permit-to-Work documents'],
+    workflow: ['Permit-to-Work Document', 'OCR', 'Extracted Text'],
+  },
+  {
     slug: 'material-recommendation-system',
     title: 'AI-Powered Material Recommendation System',
     category: 'Applied AI | Machine Learning | Full-Stack Development',
-    problem: 'Material selection can become more efficient when prediction and recommendation systems are translated into a usable interface for domain users.',
+    problem: 'Material recommendations are easier to use when model outputs are available through a clear application interface.',
     overview:
-      'This project combines predictive modeling and recommendation logic into a software system that delivers AI-driven recommendations through a user-friendly interface.',
+      'A prototype connecting material data, recommendation logic, APIs, and a React interface.',
     contribution:
-      'I contributed to material data processing, model integration, prediction APIs, and the interface workflow linking backend logic to front-end interactions.',
+      'Worked on data processing, model integration, prediction APIs, and the frontend-to-backend flow.',
     technologies: ['Python', 'Machine Learning', 'React', 'API Integration', 'Backend Development', 'Prediction Engine', 'Data Management'],
     keyFeatures: ['Material recommendation workflow', 'Prediction APIs', 'Frontend data display', 'Recommendation logic', 'Application deployment'],
     workflow: ['Data Processing', 'ML Model', 'Recommendation Engine', 'Backend API', 'React Interface', 'User Output'],
@@ -200,11 +228,11 @@ export const projects: ProjectItem[] = [
     slug: 'full-stack-ai-application',
     title: 'Full-Stack AI Application Development',
     category: 'Full-Stack Engineering | React | Python | FastAPI',
-    problem: 'AI systems need a usable software layer that can take input, process it with models, store or validate results, and present information to users reliably.',
+    problem: 'Model inference needs a clear path from user input through an API to a useful result.',
     overview:
-      'This project focuses on connecting React interfaces with Python APIs and AI inference services to create end-to-end product workflows.',
+      'A full-stack pattern connecting a React interface to Python APIs and model inference.',
     contribution:
-      'I contributed to frontend development, backend API design, file processing, AI integration, and application validation for a full product workflow spanning user interface to model-driven outputs.',
+      'Worked across interface development, API design, file handling, model integration, and application validation.',
     technologies: ['React', 'TypeScript', 'Python', 'FastAPI', 'REST API', 'Database', 'Authentication', 'AI Integration'],
     keyFeatures: ['React frontend', 'Python backend', 'FastAPI endpoints', 'AI inference integration', 'Database and storage workflow'],
     workflow: ['React Frontend', 'REST API', 'Python / FastAPI', 'AI / ML Inference', 'Database / Storage', 'API Response', 'Frontend Visualization'],
@@ -213,11 +241,11 @@ export const projects: ProjectItem[] = [
     slug: 'aws-ai-deployment',
     title: 'AWS AI Application Deployment',
     category: 'Cloud Engineering | AWS | Docker | Deployment',
-    problem: 'AI applications require reliable hosting, environment configuration, and deployment practices for production access and operational stability.',
+    problem: 'AI applications need repeatable setup and deployment beyond a local development environment.',
     overview:
-      'This project centres on deploying AI-powered applications using AWS infrastructure and container-based application workflows.',
+      'A deployment workflow using AWS, Linux, Docker, and Nginx.',
     contribution:
-      'I worked with AWS services, Linux-based hosting, Dockerized deployment workflows, backend setup, reverse proxy configuration, and environment management for production deployment.',
+      'Worked on Linux hosting, container setup, reverse-proxy configuration, and environment management.',
     technologies: ['AWS', 'EC2', 'S3', 'Docker', 'Linux', 'Nginx', 'Cloud Deployment', 'Application Monitoring'],
     keyFeatures: ['Cloud hosting', 'Dockerized services', 'Nginx proxy', 'Environment configuration', 'Operational monitoring'],
     workflow: ['User', 'Domain / HTTPS', 'Nginx', 'Frontend', 'Backend API', 'AI Inference Service', 'Storage / Database'],
@@ -228,26 +256,26 @@ export const caseStudies: CaseStudy[] = [
   {
     slug: 'pdf-data-extraction-agent',
     title: 'PDF Data Extraction Agent',
-    overview: 'A document intelligence workflow designed to preserve mathematical and scientific formatting while extracting structured content from PDFs.',
-    challenge: 'PDFs often lose fidelity when scientific notation, symbols, and complex layout structures are converted to plain text.',
-    solution: 'The solution used OCR and layout-aware extraction to preserve semantic structure, then converted the extracted content into a retrieval-ready format for downstream AI processing.',
-    outcome: 'The workflow enabled structured retrieval and assisted AI-based reasoning on dense technical documents.',
+    overview: 'A workflow for extracting structured content from technical PDFs.',
+    challenge: 'Plain-text extraction can lose superscripts, subscripts, Greek symbols, and document structure.',
+    solution: 'Combined PyMuPDF, Tesseract OCR, and HTML parsing to retain structure for later search and processing.',
+    outcome: 'Produced semantic HTML that can be used by downstream retrieval workflows.',
   },
   {
     slug: 'industrial-segmentation-workflow',
     title: 'Industrial Segmentation and Defect Analysis',
-    overview: 'A segmentation-driven image analysis workflow to measure geometry and isolate areas of interest under imperfect industrial imaging conditions.',
-    challenge: 'Lighting variation, reflections, and noise made consistent segmentation difficult in production environments.',
-    solution: 'The system used preprocessing, adaptive edge detection, contour analysis, and segmentation strategies to improve object localization and measurement accuracy.',
-    outcome: 'The pipeline improved robustness and supported industrial-grade inspection and analysis workflows.',
+    overview: 'An image-analysis workflow for segmenting industrial parts and measuring inner diameters.',
+    challenge: 'Reflections, image noise, and lighting changes make edges and boundaries harder to locate.',
+    solution: 'Applied preprocessing, adaptive Canny edges, segmentation comparisons, contour analysis, and RANSAC circle fitting.',
+    outcome: 'Evaluated measurement and segmentation approaches under varying image conditions.',
   },
   {
     slug: 'material-prediction-and-recommendation',
     title: 'Material Prediction & Recommendation',
-    overview: 'A data-driven ML workflow for material analysis, prediction, and recommendation in engineering applications.',
-    challenge: 'Material-related decisions require trustworthy analytics, clean feature preparation, and a usable interface for domain users.',
-    solution: 'The application used data validation, feature engineering, model evaluation, and prediction workflows within a simple front-end and backend structure.',
-    outcome: 'The system turned raw material data into actionable predictive insights and support-driven recommendations.',
+    overview: 'A prototype workflow for predicting material properties and presenting recommendations.',
+    challenge: 'Raw material data needs validation and consistent feature preparation before it can be used by a model.',
+    solution: 'Combined data cleaning, feature engineering, model evaluation, and an application interface.',
+    outcome: 'Connected model outputs to a user-facing prediction workflow.',
   },
 ];
 
